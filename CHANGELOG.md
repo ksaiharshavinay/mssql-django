@@ -27,6 +27,9 @@ All notable user-facing changes to mssql-django are documented in this file.
   ([#627]).
 - Allowed mssql-python connections to start without the unixODBC driver
   manager when pyodbc is not selected ([#621]).
+- Retried transient mssql-python connection errors by also matching the
+  exception's `native_error`, since that driver omits the error number
+  from the message text ([#653]).
 
 ## [2.0.0] - 2026-09-18
 
@@ -188,3 +191,4 @@ All notable user-facing changes to mssql-django are documented in this file.
 [#613]: https://github.com/microsoft/mssql-django/pull/613
 [#621]: https://github.com/microsoft/mssql-django/pull/621
 [#627]: https://github.com/microsoft/mssql-django/pull/627
+[#653]: https://github.com/microsoft/mssql-django/issues/653
